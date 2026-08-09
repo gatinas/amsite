@@ -1,0 +1,23 @@
+{
+  "colors":{
+    "light":{
+      "--bg":"#ffffff",
+      "--fg":"#000000",
+      "--muted":"#666666"
+    },
+    "dark":{
+      "--bg":"#000000",
+      "--fg":"#ffffff",
+      "--muted":"#bdbdbd"
+    }
+  },
+  "type":{
+    "h1":{ "size":28, "weight":700 },
+    "h3":{ "size":16, "weight":600 },
+    "body":{ "size":15, "weight":400 }
+  },
+  "spacing":{
+    "gutter":16,
+    "cardRadius":12
+  }
+}

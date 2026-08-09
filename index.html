@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ann Marie — UX Designer</title>
+  <link rel="stylesheet" href="styles.css">
+  <meta name="theme-color" content="#000000">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  </head>
+<body>
+  <div class="site-wrapper">
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo">ann marie</div>
+      <nav class="top-nav">
+        <ul>
+          <li class="nav-item has-dropdown">
+            <button class="nav-btn" aria-expanded="false">Case Studies ▾</button>
+            <ul class="dropdown" hidden>
+              <li><button class="drop-link" data-detail="website-redesign">Website Redesign</button></li>
+              <li><button class="drop-link" data-detail="low-zero-balance">Low/Zero Balance Alerts</button></li>
+              <li><button class="drop-link" data-detail="customer-demos">Customer Demos</button></li>
+              <li><button class="drop-link" data-detail="online-banking-enroll">Online Banking Enrollment Redesign</button></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a href="#about">About Me</a></li>
+          <li class="nav-item"><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <button class="theme-toggle" aria-pressed="false" title="Toggle dark / light mode">🌙</button>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="primary-nav">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="about" class="hero">
+      <div class="hero-inner">
+        <h1>Welcome! I am a Senior User Experience Designer</h1>
+        <p class="lead">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio. Praesent libero. Sed cursus ante dapibus diam.</p>
+        <a class="btn" href="#portfolio">Learn More About Me</a>
+      </div>
+    </section>
+
+    <section id="portfolio" class="portfolio">
+      <h2 class="section-title">Selected Case Studies</h2>
+      <div class="portfolio-intro">
+        <p class="muted">Selected projects spanning product design, user research, and end-to-end experience work. Click any case study to reveal highlights. Images are for reference; content is placeholder lorem ipsum.</p>
+      </div>
+      <div class="cards" role="list">
+        <article class="card" role="listitem" data-detail-id="website-redesign">
+          <div class="card-media" aria-hidden="true"></div>
+          <div class="card-body">
+            <h3>Website Redesign</h3>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas tincidunt.</p>
+          </div>
+          <button class="card-overlay" aria-label="View case study" title="View case study">View</button>
+        </article>
+
+        <article class="card" role="listitem" data-detail-id="low-zero-balance">
+          <div class="card-media" aria-hidden="true"></div>
+          <div class="card-body">
+            <h3>Low / Zero Balance Alerts</h3>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas tincidunt.</p>
+          </div>
+          <button class="card-overlay" aria-label="View case study" title="View case study">View</button>
+        </article>
+
+        <article class="card" role="listitem" data-detail-id="customer-demos">
+          <div class="card-media" aria-hidden="true"></div>
+          <div class="card-body">
+            <h3>Customer Demos</h3>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas tincidunt.</p>
+          </div>
+          <button class="card-overlay" aria-label="View case study" title="View case study">View</button>
+        </article>
+
+        <article class="card" role="listitem" data-detail-id="online-banking-enroll">
+          <div class="card-media" aria-hidden="true"></div>
+          <div class="card-body">
+            <h3>Online Banking Enrollment</h3>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas tincidunt.</p>
+          </div>
+          <button class="card-overlay" aria-label="View case study" title="View case study">View</button>
+        </article>
+      </div>
+
+      <div class="view-links">View links ▾</div>
+    </section>
+
+    <section id="contact" class="contact">
+      <h2>Contact</h2>
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. You can reach me at <a href="mailto:hello@example.com">hello@example.com</a>.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <nav class="footer-links">
+        <a href="#">Website Redesign</a>
+        <a href="#">Low/Zero Balance Alerts</a>
+        <a href="#">Customer Demos</a>
+        <a href="#">Online Banking Enrollment</a>
+        <a href="#about">About Me</a>
+      </nav>
+      <div class="built">Built using AI ♥</div>
+    </div>
+  </footer>
+  </div>
+
+  <script>
+    (function(){
+      // Dropdown show/hide and accessible behavior
+      // Theme toggle: persistent dark/light mode using CSS variables
+      const themeToggle = document.querySelector('.theme-toggle');
+      const htmlEl = document.documentElement;
+      function applyTheme(t){
+        htmlEl.setAttribute('data-theme', t);
+        try{ localStorage.setItem('theme', t); }catch(e){}
+        if(themeToggle){
+          themeToggle.setAttribute('aria-pressed', t === 'dark');
+          themeToggle.textContent = t === 'dark' ? '☀︎' : '🌙';
+        }
+      }
+      // initialize theme: stored preference -> OS preference -> light
+      const storedTheme = (()=>{ try{return localStorage.getItem('theme')}catch(e){return null}})();
+      if(storedTheme) applyTheme(storedTheme);
+      else applyTheme(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      if(themeToggle){
+        themeToggle.addEventListener('click', ()=>{
+          const current = htmlEl.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+          applyTheme(current === 'dark' ? 'light' : 'dark');
+        });
+      }
+      const dropdownBtn = document.querySelector('.nav-btn');
+      const dropdown = document.querySelector('.dropdown');
+      const menuToggle = document.querySelector('.menu-toggle');
+      const siteWrapper = document.querySelector('.site-wrapper');
+      // ensure hidden by default
+      if(!dropdown.hasAttribute('hidden')) dropdown.setAttribute('hidden','');
+      dropdownBtn.setAttribute('aria-expanded','false');
+
+      dropdownBtn.addEventListener('click', (e)=>{
+        e.stopPropagation();
+        const open = dropdownBtn.getAttribute('aria-expanded') === 'true';
+        if(open){
+          dropdownBtn.setAttribute('aria-expanded','false');
+          dropdown.setAttribute('hidden','');
+        } else {
+          dropdownBtn.setAttribute('aria-expanded','true');
+          dropdown.removeAttribute('hidden');
+          const first = dropdown.querySelector('button');
+          if(first) first.focus();
+        }
+      });
+
+      // Mobile menu toggle: show/hide the top-nav on small screens
+      if(menuToggle){
+        menuToggle.addEventListener('click', (e)=>{
+          e.stopPropagation();
+          const open = menuToggle.getAttribute('aria-expanded') === 'true';
+          if(open){
+            menuToggle.setAttribute('aria-expanded','false');
+            siteWrapper.classList.remove('nav-open');
+          } else {
+            menuToggle.setAttribute('aria-expanded','true');
+            siteWrapper.classList.add('nav-open');
+            // focus first nav item for keyboard users
+            const first = document.querySelector('.top-nav button, .top-nav a');
+            if(first) first.focus();
+          }
+        });
+      }
+
+      // prevent clicks inside dropdown from closing it
+      dropdown.addEventListener('click', (e)=>{ e.stopPropagation(); });
+
+      // close on outside click
+      document.addEventListener('click', ()=>{
+        dropdownBtn.setAttribute('aria-expanded','false');
+        dropdown.setAttribute('hidden','');
+      });
+
+      // close on Escape
+      document.addEventListener('keydown', (e)=>{
+        if(e.key === 'Escape'){
+          dropdownBtn.setAttribute('aria-expanded','false');
+          dropdown.setAttribute('hidden','');
+          dropdownBtn.focus();
+        }
+      });
+
+      // In-memory details (replace with real pages later)
+      const DETAILS = {
+        'website-redesign': '<h4>Website Redesign</h4><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Detailed case study content goes here.</p>',
+        'low-zero-balance': '<h4>Low/Zero Balance Alerts</h4><p>Case study content for low/zero balance alerts.</p>',
+        'customer-demos': '<h4>Customer Demos</h4><p>Customer demo case study content.</p>',
+        'online-banking-enroll': '<h4>Online Banking Enrollment</h4><p>Enrollment redesign case study content.</p>'
+      };
+
+      // Clicking a card reveals its detail inline (no password protection)
+      document.querySelectorAll('.card .card-overlay').forEach(btn=>{
+        btn.addEventListener('click', (e)=>{
+          const card = e.currentTarget.closest('.card');
+          let panel = card.querySelector('.card-detail');
+          if(!panel){
+            panel = document.createElement('div');
+            panel.className = 'card-detail';
+            panel.innerHTML = DETAILS[card.getAttribute('data-detail-id')] || '<p>No detail found.</p>';
+            card.appendChild(panel);
+            panel.scrollIntoView({behavior:'smooth',block:'center'});
+          } else {
+            panel.remove();
+          }
+        });
+      });
+
+      // Dropdown links trigger the matching card's reveal
+      document.querySelectorAll('.drop-link').forEach(btn=>{
+        btn.addEventListener('click', ()=>{
+          const id = btn.getAttribute('data-detail');
+          const target = document.querySelector(`.card[data-detail-id="${id}"] .card-overlay`);
+          if(target) target.click();
+          dropdownBtn.setAttribute('aria-expanded','false');
+          dropdown.setAttribute('hidden','');
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

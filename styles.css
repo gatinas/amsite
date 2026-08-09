@@ -1,0 +1,143 @@
+/* Black & White mobile-first styles */
+
+:root{
+  --bg: #fff;
+  --fg: #000;
+  --muted: #666;
+}
+
+/* Dark theme overrides applied via `data-theme="dark"` on <html> */
+[data-theme="dark"]{
+  --bg: #000;
+  --fg: #fff;
+  --muted: #bdbdbd;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+.body-reset{box-sizing:border-box}
+body{
+  margin:0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+  background:var(--bg);
+  color:var(--fg);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  display:flex;
+  align-items:flex-start; /* don't vertically center — only center by width */
+  justify-content:center; /* center horizontally */
+  padding:16px 10px 40px;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+.site-wrapper{width:100%;max-width:900px;display:flex;flex-direction:column;gap:28px;margin:0 auto}
+
+.site-header{
+  background:var(--fg);
+  color:var(--bg);
+  padding:14px 16px;
+}
+.header-inner{display:flex;align-items:center;gap:16px;width:100%;margin:0 auto;justify-content:space-between}
+.top-nav{position:relative;display:none}
+.menu-toggle{background:transparent;border:0;color:var(--bg);font-size:20px;display:block}
+.logo{font-weight:700;letter-spacing:0.02em}
+.theme-toggle{background:transparent;border:1px solid rgba(255,255,255,0.12);color:var(--bg);padding:6px 8px;border-radius:8px;cursor:pointer;font-size:14px}
+.theme-toggle:focus{outline:3px solid var(--bg);outline-offset:4px}
+.top-nav ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:row;gap:18px;align-items:center}
+.top-nav a{color:var(--bg);text-decoration:none}
+.nav-btn{background:transparent;border:0;color:var(--bg);font-weight:600;cursor:pointer}
+.dropdown{position:absolute;background:var(--bg);color:var(--fg);padding:8px;border-radius:6px;margin-top:8px;box-shadow:0 6px 18px rgba(0,0,0,0.12)}
+.nav-item.has-dropdown{position:relative}
+.dropdown{position:absolute;background:var(--bg);color:var(--fg);padding:8px;border-radius:6px;margin-top:6px;box-shadow:0 6px 18px rgba(0,0,0,0.12);left:0;right:auto;top:100%;min-width:180px;max-width:min(340px,calc(100vw - 32px));}
+.dropdown[hidden]{display:none !important}
+.top-nav .dropdown{display:block}
+.nav-btn:focus{outline:3px solid var(--bg);outline-offset:4px}
+.dropdown button:focus{outline:3px solid var(--fg);outline-offset:2px}
+.dropdown li{list-style:none}
+.dropdown button{background:transparent;border:0;padding:6px 10px;display:block;width:100%;text-align:left;cursor:pointer}
+
+.hero{padding:32px 16px;text-align:left}
+.hero-inner{max-width:100%;margin:0 auto}
+.hero h1{font-size:22px;margin:0 0 8px}
+.lead{color:var(--muted);margin:0 0 16px}
+.btn{display:inline-block;background:var(--bg);color:var(--fg);padding:10px 16px;border:2px solid var(--fg);border-radius:8px;text-decoration:none;font-weight:600}
+
+.section-title{font-size:18px;padding:0 16px;margin:0 0 12px}
+.portfolio{padding-bottom:24px}
+.portfolio-intro{max-width:680px;margin:8px auto 18px;padding:0 16px;text-align:center}
+.portfolio-intro .muted{color:var(--muted);margin:0;font-size:15px}
+.cards{display:grid;grid-template-columns:1fr;gap:16px;padding:0 12px;width:100%;max-width:100%;margin:0 auto}
+.card{background:var(--bg);border:1px solid #e6e6e6;padding:14px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,0.04);position:relative;overflow:hidden}
+.card-media{height:180px;background:#f5f5f5;border-radius:10px;margin-bottom:12px;border:1px dashed #ddd;max-width:100%;background-size:cover;background-position:center}
+.card-body{padding-bottom:8px}
+.card h3{margin:0 0 6px;font-size:16px}
+.card h3{position:relative}
+.card h3::before{content:'';position:absolute;left:-12px;top:2px;width:14px;height:14px;background:#000;border-radius:2px;z-index:0;opacity:1}
+.card h3 span{position:relative;z-index:1}
+.card p{margin:0;color:var(--muted);font-size:14px}
+
+/* Locked overlay on card */
+.card-overlay{position:absolute;inset:0;background:linear-gradient(180deg, rgba(0,0,0,0.0), rgba(0,0,0,0.55));color:var(--bg);display:flex;align-items:flex-end;justify-content:center;font-size:20px;border:0;opacity:0;transition:opacity .18s ease;padding-bottom:18px;cursor:pointer}
+.card-overlay{position:absolute;left:0;right:0;bottom:0;height:48px;background:linear-gradient(180deg, rgba(0,0,0,0.0), rgba(0,0,0,0.55));color:var(--bg);display:flex;align-items:center;justify-content:center;font-size:15px;border:0;opacity:0;transition:opacity .18s ease;cursor:pointer}
+.card:hover .card-overlay,.card:focus-within .card-overlay{opacity:1}
+
+/* Subtle card lift and image focus like portfolio sites */
+.card{transition:transform .18s ease,box-shadow .18s ease}
+.card:hover{transform:translateY(-6px);box-shadow:0 18px 36px rgba(0,0,0,0.08)}
+.card-media:empty{display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:14px}
+
+/* Footer tweaks */
+.footer-links{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;padding-bottom:8px}
+.footer-links a{color:var(--bg);text-decoration:underline}
+.built{font-size:13px;color:var(--bg);opacity:0.9}
+
+.view-links{position:sticky;bottom:0;background:var(--fg);color:var(--bg);text-align:center;padding:12px 0;font-weight:600}
+
+.contact{padding:16px}
+.contact a{color:var(--fg);text-decoration:underline}
+
+.site-footer{background:var(--fg);color:var(--bg);text-align:center;padding:12px}
+
+@media (min-width:600px){
+  .cards{grid-template-columns:repeat(2,1fr)}
+}
+@media (min-width:1000px){
+  .cards{grid-template-columns:repeat(3,1fr)}
+}
+@media (min-width:720px){
+  .card-media{height:260px}
+}
+@media (min-width:1000px){
+  .card-media{height:320px}
+}
+@media(min-width:720px){
+  .hero h1{font-size:28px}
+}
+
+@media (min-width:720px){
+  /* show the full horizontal top nav on wider screens and hide the mobile menu toggle */
+  .top-nav{display:block}
+  .menu-toggle{display:none}
+  .top-nav ul{flex-direction:row;align-items:center;gap:18px}
+  .top-nav{padding-right:8px}
+}
+
+/* Mobile open state: show the top nav when hamburger toggled */
+.site-wrapper.nav-open .top-nav{display:block;position:relative;z-index:40;margin-top:12px;background:var(--fg);padding:12px;border-radius:8px}
+.site-wrapper.nav-open .top-nav ul{flex-direction:column;gap:8px}
+.site-wrapper.nav-open .top-nav a, .site-wrapper.nav-open .top-nav .drop-link{color:var(--bg)}
+
+/* Ensure dropdown aligns within mobile nav */
+.site-wrapper.nav-open .dropdown{position:static;margin-top:8px;right:auto;width:100%;box-shadow:none;padding:0}
+.site-wrapper.nav-open .dropdown button{padding:10px 12px}
+
+/* Modal styles */
+.modal{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.5);z-index:60}
+.modal-panel{background:var(--bg);color:var(--fg);max-width:720px;padding:20px;border-radius:10px}
+.card-detail{padding:12px 0 0 0;border-top:1px dashed #eee;margin-top:12px;color:var(--muted)}
+.modal-panel input{width:100%;padding:8px;margin:8px 0;border:1px solid #ddd;border-radius:6px}
+.modal-actions{display:flex;gap:8px}
+.modal-actions button{padding:8px 12px;border-radius:6px;border:1px solid #ccc;background:#f5f5f5;cursor:pointer}
+.modal-error{color:#b00020;margin-top:8px}
+.modal-content{margin-top:12px;border-top:1px dashed #eee;padding-top:12px}
